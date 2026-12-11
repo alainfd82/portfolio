@@ -13,7 +13,8 @@
     "downloadCv": "Download CV",
     "switchLanguage": "Switch to Spanish",
     "menu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "accentTheme": "Accent color"
   },
   "hero": {
     "name": "Alain Fernández Deroncere",
@@ -559,5 +560,13 @@
         "hint": "Minimalist A4 for any region"
       }
     }
+  },
+  "theme": {
+    "label": "accent color",
+    "cyan": "Neon cyan",
+    "violet": "Neon violet",
+    "emerald": "Neon emerald",
+    "pink": "Neon pink",
+    "amber": "Neon amber"
   }
 }

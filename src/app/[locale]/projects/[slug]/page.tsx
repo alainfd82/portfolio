@@ -172,7 +172,10 @@ async function LocalizedProjectPage({ params }: ProjectPageProps) {
           <div className="flex flex-col gap-5">
             <div
               className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-border"
-              style={{ background: `linear-gradient(135deg, ${project.cover[0]}, ${project.cover[1]})` }}
+              style={{
+                background: `linear-gradient(135deg, ${project.cover[0]}, ${project.cover[1]})`,
+                viewTransitionName: `project-${project.slug}`,
+              }}
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,0.24),transparent_45%),linear-gradient(to_top,rgba(0,0,0,0.35),transparent_55%)]" />
               <div className="absolute inset-x-6 bottom-6">

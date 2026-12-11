@@ -142,6 +142,7 @@ export default function LocaleLayout({ children, params }: LocaleLayoutProps) {
     <div
       className={`${geistSans.variable} ${geistMono.variable} min-h-full bg-background font-sans text-foreground`}
     >
+      <div className="scroll-progress" aria-hidden="true" />
       <Suspense>
         <LocalizedChrome params={params}>{children}</LocalizedChrome>
       </Suspense>

@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { AccentPicker } from "@/components/theme/accent-picker";
 
 const links = [
   { href: "#about", key: "about" },
@@ -102,6 +103,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
           >
             <LinkedinIcon className="size-4" />
           </a>
+          <AccentPicker className="hidden sm:block" />
           <Link
             href={pathname}
             locale={otherLocale}
@@ -192,9 +194,12 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
               </a>
             ))}
           </div>
-          <p className="mt-4 px-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {locale} / {otherLocale}
-          </p>
+          <div className="mt-4 flex items-center justify-between gap-3 px-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              {locale} / {otherLocale}
+            </p>
+            <AccentPicker />
+          </div>
         </nav>
       ) : null}
     </header>
