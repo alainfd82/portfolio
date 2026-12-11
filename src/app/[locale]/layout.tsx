@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
-import { Suspense, type ReactNode } from "react";
-import { routing, type AppLocale } from "@/i18n/routing";
+import { getLocale, getMessages, setRequestLocale } from "next-intl/server";
+import type { ReactNode } from "react";
+import { isAppLocale, routing, type AppLocale } from "@/i18n/routing";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { site } from "@/data/portfolio";
-import { PersonJsonLd, ProfilePageJsonLd } from "@/components/seo/person-jsonld";
+import { ThemeInitScript } from "@/components/theme/theme-init-script";
+import { personJsonLd, profilePageJsonLd } from "@/components/seo/person-jsonld";
+import "../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,11 +28,10 @@ export function generateStaticParams() {
 
 type LocaleLayoutProps = {
   children: ReactNode;
-  params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const activeLocale: AppLocale = locale === "en" ? "en" : "es";
   const messages =
     activeLocale === "en"
@@ -86,66 +87,58 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       images: [site.avatar],
       creator: "@alainfd82",
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     },
   };
 }
 
-async function LocalizedChrome({
-  children,
-  params,
-}: LocaleLayoutProps) {
-  const { locale } = await params;
+export default async function LocaleLayout({ children }: LocaleLayoutProps) {
+  const locale = await getLocale();
 
-  if (!routing.locales.includes(locale as AppLocale)) {
+  if (!isAppLocale(locale)) {
     notFound();
   }
 
-  const activeLocale = locale as AppLocale;
-  setRequestLocale(activeLocale);
+  setRequestLocale(locale);
   const messages = await getMessages();
-  const otherLocale: AppLocale = activeLocale === "es" ? "en" : "es";
+  const otherLocale: AppLocale = locale === "es" ? "en" : "es";
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <PersonJsonLd locale={activeLocale} />
-      <ProfilePageJsonLd locale={activeLocale} />
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
-      >
-        {activeLocale === "es" ? "Saltar al contenido principal" : "Skip to main content"}
-      </a>
-      <SiteHeader locale={activeLocale} otherLocale={otherLocale} />
-      <main id="main-content" className="mx-auto w-full">
-        {children}
-      </main>
-      <SiteFooter />
-    </NextIntlClientProvider>
-  );
-}
-
-export default function LocaleLayout({ children, params }: LocaleLayoutProps) {
-  return (
-    <div
-      className={`${geistSans.variable} ${geistMono.variable} min-h-full bg-background font-sans text-foreground`}
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      data-accent="cyan"
+      className={`dark h-full ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
     >
-      <div className="scroll-progress" aria-hidden="true" />
-      <Suspense>
-        <LocalizedChrome params={params}>{children}</LocalizedChrome>
-      </Suspense>
-    </div>
+      <head>
+        <ThemeInitScript />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(locale)) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd(locale)) }}
+        />
+      </head>
+      <body className="min-h-full bg-background font-sans text-foreground">
+        <NextIntlClientProvider messages={messages}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+          >
+            {locale === "es" ? "Saltar al contenido principal" : "Skip to main content"}
+          </a>
+          <div className="scroll-progress" aria-hidden="true" />
+          <SiteHeader locale={locale} otherLocale={otherLocale} />
+          <main id="main-content" className="mx-auto w-full">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

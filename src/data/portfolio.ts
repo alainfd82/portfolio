@@ -5,7 +5,7 @@ export const site = {
   email: "alainfd82@gmail.com",
   github: "https://github.com/alainfd82",
   linkedin: "https://www.linkedin.com/in/alainfd",
-  avatar: "https://avatars.githubusercontent.com/u/30183745?v=4",
+  avatar: "/avatar.png",
   cvPath: "/cv/Alain-Fernandez-Resume-USA-ATS-ES.pdf",
 } as const;
 

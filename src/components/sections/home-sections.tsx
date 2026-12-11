@@ -6,6 +6,7 @@ import {
   Crosshair,
   Database,
   GraduationCap,
+  Languages,
   Mail,
   MapPin,
   Server,
@@ -117,7 +118,7 @@ export async function Hero({ locale }: { locale: AppLocale }) {
                 {[
                   { label: t("stats.experience"), icon: Briefcase },
                   { label: t("stats.focus"), icon: Code2 },
-                  { label: t("stats.languages"), icon: Database },
+                  { label: t("stats.languages"), icon: Languages },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -139,6 +140,7 @@ export async function Hero({ locale }: { locale: AppLocale }) {
                   width={460}
                   height={460}
                   priority
+                  sizes="(min-width: 1024px) 26vw, (min-width: 640px) 18rem, 16rem"
                   className="aspect-square w-full object-cover"
                 />
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
@@ -424,7 +426,7 @@ export async function Contact({ locale }: { locale: AppLocale }) {
                   </Button>
                   <Button asChild size="lg" variant="outline" className="rounded-full">
                     <a href={`/cv/Alain-Fernandez-Resume-USA-ATS-${locale.toUpperCase()}.pdf`} download>
-                      {locale === "es" ? "Descargar CV (ATS)" : "Download CV (ATS)"}
+                      {t("downloadCvAts")}
                     </a>
                   </Button>
                 </div>

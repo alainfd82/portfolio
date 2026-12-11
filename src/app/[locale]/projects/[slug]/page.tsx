@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const t = await getTranslations({ locale, namespace: "projects" });
   const item = t.raw(`items.${project.slug}`) as { title: string; description: string };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alainfernandez.dev";
+
   return {
     title: `${item.title} — ${site.name}`,
     description: item.description,
@@ -59,6 +61,25 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       images: [site.avatar],
       creator: "@alainfd82",
     },
+    other: {
+      "application/ld+json": JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: item.title,
+        description: item.description,
+        url: `${baseUrl}/${locale}/projects/${project.slug}`,
+        applicationCategory: t(`categories.${project.category}`),
+        operatingSystem: "Web",
+        author: {
+          "@type": "Person",
+          name: site.name,
+          url: `${baseUrl}/${locale}`,
+        },
+        offers: project.demoUrl
+          ? { "@type": "Offer", price: "0", priceCurrency: "USD", url: project.demoUrl }
+          : undefined,
+      }),
+    },
   };
 }
 
@@ -80,31 +101,8 @@ async function LocalizedProjectPage({ params }: ProjectPageProps) {
     highlights: string[];
   };
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alainfernandez.dev";
-  const projectJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: item.title,
-    description: item.description,
-    url: `${baseUrl}/${locale}/projects/${project.slug}`,
-    applicationCategory: t(`categories.${project.category}`),
-    operatingSystem: "Web",
-    author: {
-      "@type": "Person",
-      name: site.name,
-      url: `${baseUrl}/${locale}`,
-    },
-    offers: project.demoUrl
-      ? { "@type": "Offer", price: "0", priceCurrency: "USD", url: project.demoUrl }
-      : undefined,
-  };
-
   return (
     <div className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
-      />
       <Button asChild variant="ghost" className="mb-8 rounded-full px-0 hover:bg-transparent">
         <Link href="/#projects">
           <ArrowLeft data-icon="inline-start" aria-hidden="true" />
@@ -128,7 +126,7 @@ async function LocalizedProjectPage({ params }: ProjectPageProps) {
             <Separator />
 
             <div>
-              <h2 className="text-xl font-semibold">Highlights</h2>
+              <h2 className="text-xl font-semibold">{t("highlights")}</h2>
               <ul className="mt-4 flex flex-col gap-3">
                 {item.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-3 leading-7 text-muted-foreground">
@@ -160,7 +158,7 @@ async function LocalizedProjectPage({ params }: ProjectPageProps) {
               ) : null}
               <Button asChild variant="ghost" className="rounded-full">
                 <Link href="/#contact">
-                  {t("details") === "View details" ? "Discuss a similar project" : "Conversar sobre un proyecto similar"}
+                  {t("discuss")}
                   <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
                 </Link>
               </Button>
@@ -186,7 +184,7 @@ async function LocalizedProjectPage({ params }: ProjectPageProps) {
 
             <Card className="bg-card/80 shadow-none">
               <CardHeader>
-                <CardTitle>Stack</CardTitle>
+                <CardTitle>{t("stackLabel")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="flex flex-wrap gap-1.5">

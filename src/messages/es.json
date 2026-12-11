@@ -14,6 +14,7 @@
     "switchLanguage": "Cambiar a inglés",
     "menu": "Abrir menú",
     "closeMenu": "Cerrar menú",
+    "primary": "Navegación principal",
     "accentTheme": "Color de acento"
   },
   "hero": {
@@ -342,6 +343,9 @@
     "code": "Código",
     "details": "Ver detalle",
     "back": "Volver a proyectos",
+    "highlights": "Aspectos destacados",
+    "stackLabel": "Stack tecnológico",
+    "discuss": "Conversar sobre un proyecto similar",
     "all": "Todos",
     "categories": {
       "marketplace": "Marketplace",
@@ -535,11 +539,18 @@
     "linkedinLabel": "LinkedIn",
     "locationLabel": "Ubicación",
     "location": "La Habana, Cuba",
-    "sendEmail": "Escribir correo"
+    "sendEmail": "Escribir correo",
+    "downloadCvAts": "Descargar CV (ATS)"
   },
   "footer": {
     "note": "Portafolio construido con Next.js, TypeScript, Tailwind CSS, shadcn/ui y Anime.js.",
     "rights": "Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La ruta que buscas no existe o cambió de lugar. Revisa el enlace o vuelve a empezar desde el inicio.",
+    "home": "Ir al inicio",
+    "projects": "Ver proyectos"
   },
   "cvDownloads": {
     "regions": {

@@ -1,7 +1,7 @@
 import { site } from "@/data/portfolio";
 import type { AppLocale } from "@/i18n/routing";
 
-const knowsAbout = [
+export const knowsAbout = [
   "Next.js",
   "React",
   "TypeScript",
@@ -21,16 +21,18 @@ const knowsAbout = [
   "CI/CD",
   "Expo",
   "React Native",
-];
+] as const;
 
-export function PersonJsonLd({ locale }: { locale: AppLocale }) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alainfernandez.dev";
+function baseUrl() {
+  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://alainfernandez.dev";
+}
 
-  const data = {
+export function personJsonLd(locale: AppLocale) {
+  return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    url: `${baseUrl}/${locale}`,
+    url: `${baseUrl()}/${locale}`,
     image: site.avatar,
     email: `mailto:${site.email}`,
     jobTitle: locale === "es" ? "Desarrollador Frontend" : "Frontend Developer",
@@ -44,7 +46,7 @@ export function PersonJsonLd({ locale }: { locale: AppLocale }) {
       addressCountry: "CU",
     },
     sameAs: [site.github, site.linkedin],
-    knowsAbout,
+    knowsAbout: [...knowsAbout],
     alumniOf: [
       {
         "@type": "EducationalOrganization",
@@ -56,33 +58,17 @@ export function PersonJsonLd({ locale }: { locale: AppLocale }) {
       },
     ],
   };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
 }
 
-export function ProfilePageJsonLd({ locale }: { locale: AppLocale }) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alainfernandez.dev";
-
-  const data = {
+export function profilePageJsonLd(locale: AppLocale) {
+  return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     mainEntity: {
       "@type": "Person",
       name: site.name,
-      url: `${baseUrl}/${locale}`,
+      url: `${baseUrl()}/${locale}`,
     },
     inLanguage: locale,
   };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
 }

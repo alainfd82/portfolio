@@ -3,7 +3,7 @@
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/portfolio";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -27,7 +27,6 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
   const t = useTranslations("nav");
-  const tProjects = useTranslations("projects");
   const tCv = useTranslations("cvDownloads");
   const [cvOpen, setCvOpen] = useState(false);
   const cvSuffix = locale.toUpperCase();
@@ -41,6 +40,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const cvMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -48,6 +48,36 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Cierra menús al cambiar de página (locale/path). Patrón "ajustar estado
+  // durante el render" de React en vez de un effect: evita la cascada de
+  // renders y el aviso de react-hooks/set-state-in-effect.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+    setCvOpen(false);
+  }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setCvOpen(false);
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (cvOpen && cvMenuRef.current && !cvMenuRef.current.contains(event.target as Node)) {
+        setCvOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [cvOpen]);
 
   return (
     <header
@@ -72,7 +102,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav aria-label={tProjects("title")} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={t("primary")} className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <a
               key={link.key}
@@ -112,11 +142,12 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
           >
             {otherLocale}
           </Link>
-          <div className="relative hidden sm:block">
+          <div className="relative hidden sm:block" ref={cvMenuRef}>
             <Button
               type="button"
               className="rounded-full"
               aria-haspopup="menu"
+              aria-controls="cv-menu"
               aria-expanded={cvOpen}
               onClick={() => setCvOpen((value) => !value)}
             >
@@ -125,6 +156,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
             </Button>
             {cvOpen ? (
               <div
+                id="cv-menu"
                 role="menu"
                 aria-label={t("downloadCv")}
                 className="absolute right-0 top-[calc(100%+0.5rem)] flex w-64 flex-col gap-1 rounded-2xl border border-border bg-popover p-2 shadow-xl"
@@ -149,8 +181,9 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label={open ? t("closeMenu") : t("menu")}
-            className="grid size-10 place-items-center rounded-full border border-border bg-card/70 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-border bg-card/70 lg:hidden"
           >
             {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
@@ -158,7 +191,11 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
       </div>
 
       {open ? (
-        <nav aria-label={tProjects("title")} className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-xl lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label={t("primary")}
+          className="border-t border-border bg-background/95 px-5 py-4 backdrop-blur-xl lg:hidden"
+        >
           <ul className="flex flex-col gap-1">
             {links.map((link) => (
               <li key={link.key}>

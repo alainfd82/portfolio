@@ -196,7 +196,7 @@ html[data-accent="amber"] {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
-  section[id] {
+  :where(section, div, article, main)[id] {
     scroll-margin-top: 5.5rem;
   }
 }
