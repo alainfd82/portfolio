@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, createScope, createTimeline, stagger, type Scope } from "animejs";
+import { createScope, createTimeline, stagger, type Scope } from "animejs";
 import { useEffect, useRef, type ReactNode } from "react";
 
 export function HeroAnimation({ children }: { children: ReactNode }) {
@@ -35,15 +35,6 @@ export function HeroAnimation({ children }: { children: ReactNode }) {
           { scaleX: [0, 1], opacity: [0, 1], duration: 700 },
           "-=650",
         );
-
-      animate("[data-hero-glow]", {
-        opacity: [0.45, 0.8],
-        scale: [1, 1.08],
-        duration: 2600,
-        ease: "inOutQuad",
-        alternate: true,
-        loop: true,
-      });
     });
 
     return () => scope.revert();

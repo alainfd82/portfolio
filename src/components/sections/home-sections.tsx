@@ -48,19 +48,10 @@ export async function Hero({ locale }: { locale: AppLocale }) {
   const availability = t("availability")?.trim();
 
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-36" aria-labelledby="hero-title">
-      <Shell className="relative pb-16 sm:pb-24">
+    <section className="relative pt-24 sm:pt-32" aria-labelledby="hero-title">
+      <Shell className="relative pb-14 sm:pb-20">
         <HeroAnimation>
-          <div
-            data-hero-glow
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-32 top-16 size-[28rem] rounded-full bg-primary/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-40 top-72 size-[22rem] rounded-full bg-fuchsia-500/10 blur-3xl"
-          />
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
             <div className="flex flex-col gap-7">
               <div data-hero-line className="flex flex-wrap items-center gap-3">
                 {availability ? (
@@ -79,15 +70,15 @@ export async function Hero({ locale }: { locale: AppLocale }) {
                 <h1
                   id="hero-title"
                   data-hero-line
-                  className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+                  className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl"
                 >
                   {t("name")}
                 </h1>
-                <p data-hero-line className="text-2xl font-medium tracking-tight text-primary sm:text-3xl">
+                <p data-hero-line className="text-xl font-medium tracking-tight text-primary sm:text-2xl">
                   {t("role")}
                 </p>
-                <span data-hero-accent aria-hidden="true" className="h-1 w-24 origin-left rounded-full bg-primary" />
-                <p data-hero-fade className="max-w-2xl text-lg leading-8 text-muted-foreground">
+                <span data-hero-accent aria-hidden="true" className="h-1 w-20 origin-left rounded-full bg-primary" />
+                <p data-hero-fade className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                   {t("summary")}
                 </p>
               </div>
@@ -137,27 +128,23 @@ export async function Hero({ locale }: { locale: AppLocale }) {
               </dl>
             </div>
 
-            <div data-hero-fade className="relative mx-auto w-full max-w-sm lg:max-w-none">
-              <div className="overflow-hidden rounded-[2rem] border border-border bg-card p-3 shadow-2xl shadow-black/30">
+            <div data-hero-fade className="relative mx-auto w-full max-w-64 sm:max-w-72 lg:max-w-none">
+              <div className="overflow-hidden rounded-3xl border border-border bg-card">
                 <Image
                   src={site.avatar}
                   alt={site.name}
-                  width={640}
-                  height={640}
+                  width={460}
+                  height={460}
                   priority
-                  className="aspect-square w-full rounded-[1.6rem] object-cover"
+                  className="aspect-square w-full object-cover"
                 />
-                <div className="flex items-center justify-between px-3 py-4">
-                  <div>
-                    <p className="font-semibold">{site.name}</p>
-                    <p className="text-sm text-muted-foreground">{t("role")}</p>
+                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{site.name}</p>
+                    <p className="text-xs text-muted-foreground max-[420px]:hidden">{t("role")}</p>
                   </div>
-                  <Badge variant="outline">@alainfd82</Badge>
+                  <Badge variant="outline" className="shrink-0 max-[420px]:hidden">@alainfd82</Badge>
                 </div>
-              </div>
-              <div className="absolute -bottom-5 -left-4 rounded-2xl border border-border bg-background px-4 py-3 shadow-xl sm:-left-8">
-                <p className="font-mono text-xs text-muted-foreground">NEXT.JS · REACT · TYPESCRIPT</p>
-                <p className="mt-1 text-sm font-semibold">Frontend · APIs · Docker</p>
               </div>
             </div>
           </div>

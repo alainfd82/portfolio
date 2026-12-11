@@ -18,13 +18,13 @@
   "hero": {
     "name": "Alain Fernández Deroncere",
     "role": "Desarrollador Frontend",
-    "summary": "Construyo interfaces web rápidas, responsive y mantenibles con React, Next.js y TypeScript; también integro APIs, servicios backend y herramientas de despliegue para entregar productos completos.",
+    "summary": "Construyo interfaces web rápidas, responsive y mantenibles con React, Next.js y TypeScript para equipos que necesitan lanzar productos sin fricción. El frontend es mi especialidad; también integro APIs y servicios backend para entregar el producto completo, con 14 proyectos documentados en este portafolio.",
     "location": "La Habana, Cuba",
     "availability": "Disponible para nuevos proyectos",
     "primaryCta": "Ver proyectos",
     "secondaryCta": "Contactar",
     "stats": {
-      "experience": "Trayectoria desde 2017",
+      "experience": "Trayectoria desde 2006",
       "focus": "Frontend + integraciones",
       "languages": "Español nativo · Inglés B1/A2"
     }

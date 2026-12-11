@@ -18,13 +18,13 @@
   "hero": {
     "name": "Alain Fernández Deroncere",
     "role": "Frontend Developer",
-    "summary": "I build fast, responsive and maintainable web interfaces with React, Next.js and TypeScript — and I also integrate APIs, backend services and deployment tooling to deliver complete products.",
+    "summary": "I build fast, responsive and maintainable web interfaces with React, Next.js and TypeScript for teams that need to ship products without friction. Frontend is my specialty; I also integrate APIs and backend services to deliver the complete product — 14 projects documented in this portfolio.",
     "location": "Havana, Cuba",
     "availability": "Open to new projects",
     "primaryCta": "View projects",
     "secondaryCta": "Get in touch",
     "stats": {
-      "experience": "Working since 2017",
+      "experience": "Working since 2006",
       "focus": "Frontend + integrations",
       "languages": "Native Spanish · English B1/A2"
     }

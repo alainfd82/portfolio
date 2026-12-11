@@ -67,7 +67,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
             AF
           </span>
           <span className="truncate">
-            Alain<span className="text-primary">.</span> Fernández
+            Alain<span className="text-primary">.</span>
           </span>
         </Link>
 
