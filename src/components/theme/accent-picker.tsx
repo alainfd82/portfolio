@@ -2,7 +2,7 @@
 
 import { Check, Palette } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   ACCENT_SWATCHES,
   ACCENT_THEMES,
@@ -26,6 +26,20 @@ export function AccentPicker({ className }: { className?: string }) {
     () => "cyan",
   );
   const [open, setOpen] = useState(false);
+
+  // Al montar, asegura que data-accent refleja el valor GUARDADO. En las
+  // rutas normales el script beforeInteractive ya lo aplicó antes del
+  // paint (no-op aquí); en el shell del 404 localizado ese script no viene
+  // en el HTML inicial, así que sin esto la página quedaría en cyan hasta
+  // el primer clic. Se lee directo de localStorage: depender del snapshot
+  // de useSyncExternalStore pisaría el guardado con el fallback del
+  // servidor ("cyan") en el primer mount.
+  useEffect(() => {
+    const stored = getStoredAccentTheme();
+    if (document.documentElement.dataset.accent !== stored) {
+      applyAccentTheme(stored);
+    }
+  }, []);
 
   function select(next: AccentTheme) {
     applyAccentTheme(next);

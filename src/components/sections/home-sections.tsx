@@ -21,6 +21,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { ProjectCard } from "@/components/projects/project-card";
 import { AnimeReveal } from "@/components/motion/anime-reveal";
 import { HeroAnimation } from "@/components/motion/hero-animation";
+import { HeroPhotoParallax } from "@/components/motion/hero-photo-parallax";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -132,17 +133,24 @@ export async function Hero({ locale }: { locale: AppLocale }) {
               </dl>
             </div>
 
-            <div data-hero-fade className="relative mx-auto w-full max-w-64 sm:max-w-72 lg:max-w-none">
-              <div className="hero-photo-parallax overflow-hidden rounded-3xl border border-border bg-card">
-                <Image
-                  src={site.avatar}
-                  alt={site.name}
-                  width={460}
-                  height={460}
-                  priority
-                  sizes="(min-width: 1024px) 26vw, (min-width: 640px) 18rem, 16rem"
-                  className="aspect-square w-full object-cover"
-                />
+            <div
+              data-hero-fade
+              className="relative mx-auto w-full max-w-64 sm:max-w-72 lg:max-w-none"
+            >
+              <HeroPhotoParallax className="overflow-hidden rounded-3xl border border-border bg-card">
+                <div className="aspect-square w-full overflow-hidden">
+                  <div className="hero-photo-media h-full w-full">
+                    <Image
+                      src={site.avatar}
+                      alt={site.name}
+                      width={460}
+                      height={460}
+                      priority
+                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 18rem, 16rem"
+                      className="h-[112%] w-full object-cover object-[50%_50%]"
+                    />
+                  </div>
+                </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">{site.name}</p>
@@ -150,7 +158,7 @@ export async function Hero({ locale }: { locale: AppLocale }) {
                   </div>
                   <Badge variant="outline" className="shrink-0 max-[420px]:hidden">@alainfd82</Badge>
                 </div>
-              </div>
+              </HeroPhotoParallax>
             </div>
           </div>
         </HeroAnimation>

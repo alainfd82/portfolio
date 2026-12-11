@@ -113,6 +113,17 @@ export default async function LocaleLayout({ children }: LocaleLayoutProps) {
       suppressHydrationWarning
     >
       <head>
+        {/*
+          Scripts del <head>:
+          - ThemeInitScript (next/script beforeInteractive): Next lo inyecta
+            en el HTML inicial del servidor; se ejecuta antes del primer
+            paint sin ser un host element montado por React en el cliente.
+          - JSON-LD: data blocks (application/ld+json); React los exime del
+            aviso de script tag al hidratar el fallback 404.
+          Un <script> nativo ejecutable aquí sí dispararía el aviso en el
+          404 localizado, donde el <head> llega en el payload RSC y React
+          lo monta al hidratar.
+        */}
         <ThemeInitScript />
         <script
           type="application/ld+json"
