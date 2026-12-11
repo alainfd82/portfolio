@@ -1,0 +1,563 @@
+{
+  "metadata": {
+    "title": "Alain Fernández Deroncere — Desarrollador Frontend",
+    "description": "Portafolio de Alain Fernández Deroncere: desarrollo frontend, integraciones, experiencias y stack tecnológico usado en proyectos reales."
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "stack": "Stack",
+    "projects": "Proyectos",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "downloadCv": "Descargar CV",
+    "switchLanguage": "Cambiar a inglés",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "hero": {
+    "name": "Alain Fernández Deroncere",
+    "role": "Desarrollador Frontend",
+    "summary": "Construyo interfaces web rápidas, responsive y mantenibles con React, Next.js y TypeScript; también integro APIs, servicios backend y herramientas de despliegue para entregar productos completos.",
+    "location": "La Habana, Cuba",
+    "availability": "Disponible para nuevos proyectos",
+    "primaryCta": "Ver proyectos",
+    "secondaryCta": "Contactar",
+    "stats": {
+      "experience": "Trayectoria desde 2017",
+      "focus": "Frontend + integraciones",
+      "languages": "Español nativo · Inglés B1/A2"
+    }
+  },
+  "about": {
+    "title": "Sobre mí",
+    "paragraphs": [
+      "Soy ingeniero informático y desarrollador web con experiencia en productos públicos, plataformas corporativas e integraciones entre sistemas. Mi trabajo principal está en el frontend, pero no me detengo ahí: diseño flujos completos, conecto APIs, trabajo con datos y configuro el despliegue.",
+      "Me adapto rápido a equipos y productos nuevos. Prefiero soluciones limpias y simples, buenas prácticas y colaboración real con diseño, backend y cliente.",
+      "Valoro lo mismo que construyo: claridad. Cada proyecto del portafolio muestra descripción, rol, stack y estado para que puedas evaluar la experiencia sin adornos."
+    ],
+    "facts": [
+      {
+        "label": "Ubicación",
+        "value": "La Habana, Cuba"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Frontend, integraciones y full-stack"
+      },
+      {
+        "label": "Formación",
+        "value": "Ingeniería Informática"
+      },
+      {
+        "label": "GitHub",
+        "value": "@alainfd82"
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experiencia",
+    "intro": "Una trayectoria construida entre productos para clientes, plataformas de integración y desarrollo de interfaces para sectores exigentes.",
+    "items": [
+      {
+        "role": "Desarrollador Web",
+        "company": "Consultora de software · La Habana",
+        "period": "05/2024 — Actualidad",
+        "description": "Desarrollo frontend de aplicaciones para clientes de distintos sectores, desde gestión documental hasta turismo y sistemas de apoyo a la toma de decisiones.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React",
+          "Tailwind CSS",
+          "shadcn/ui"
+        ]
+      },
+      {
+        "role": "Desarrollador de interfaz de usuario",
+        "company": "Empresa de tecnología · Estados Unidos",
+        "period": "08/2023 — 02/2024",
+        "description": "Desarrollo y refactor de módulos web, componentes visuales responsive y apoyo en decisiones técnicas y de producto junto al equipo.",
+        "tags": [
+          "React",
+          "Next.js",
+          "AWS Amplify",
+          "Stripe",
+          "Socket.io"
+        ]
+      },
+      {
+        "role": "Desarrollador de interfaz de usuario",
+        "company": "Empresa de TIC · La Habana",
+        "period": "07/2023 — 09/2023",
+        "description": "Nuevas funcionalidades para módulos financieros y de configuración, además del módulo de generación de reportes PDF.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "PDF",
+          "UI responsive"
+        ]
+      },
+      {
+        "role": "Desarrollador Full-stack",
+        "company": "Plataforma iPaaS de integraciones",
+        "period": "07/2017 — 01/2023",
+        "description": "Integraciones entre sistemas mediante APIs, aplicaciones de una sola página para configurarlas, addons para Odoo y soporte a clientes. Participé en los equipos de Ebanux y QRLynk.",
+        "tags": [
+          "APIs REST",
+          "SPA",
+          "Odoo",
+          "Integraciones",
+          "JavaScript"
+        ]
+      },
+      {
+        "role": "Desarrollador Web",
+        "company": "Plataforma de gestión documental · Estados Unidos",
+        "period": "10/2020 — 10/2022",
+        "description": "Integraciones entre sistemas documentales, adaptación de componentes de la plataforma y desarrollo de una API REST con aplicaciones de configuración para clientes.",
+        "tags": [
+          "REST API",
+          "Integraciones",
+          "SPA",
+          "Gestión documental"
+        ]
+      },
+      {
+        "role": "Desarrollador Web",
+        "company": "Comercio electrónico · Shopify/Odoo",
+        "period": "05/2019 — 10/2020",
+        "description": "Configuración de tienda visual, integración Shopify–Odoo para ventas e inventario y control de entregas mediante la plataforma de integraciones.",
+        "tags": [
+          "Shopify",
+          "Odoo",
+          "E-commerce",
+          "Integraciones"
+        ]
+      },
+      {
+        "role": "Desarrollador de software",
+        "company": "PDVSA · Petróleos de Venezuela",
+        "period": "12/2014 — 02/2016",
+        "description": "Trabajo en sistemas corporativos para el sector energético (CEDRUX/CIDRUX), dentro del convenio Cuba–Venezuela.",
+        "tags": [
+          "ERP",
+          "Aplicaciones web",
+          "Sistemas de gestión"
+        ]
+      },
+      {
+        "role": "Desarrollador de software",
+        "company": "CEIGE · Universidad de las Ciencias Informáticas",
+        "period": "09/2006 — 06/2017",
+        "description": "Desarrollo en el proyecto ERP Cedrux de la UCI: diseño e implementación de la solución de WorkFlow (SGFT) para los cambios de estado de documentos entre subsistemas. Mi trabajo de diploma (2010) sobre este componente está en el repositorio público de la UCI.",
+        "tags": [
+          "ERP Cedrux",
+          "WorkFlow / SGFT",
+          "Aplicaciones web",
+          "Software libre"
+        ]
+      }
+    ]
+  },
+  "stack": {
+    "title": "Stack tecnológico",
+    "intro": "Tecnologías que uso en proyectos de producción o personales. La etiqueta indica el contexto real de uso, no un nivel inventado.",
+    "production": "Producción",
+    "personal": "Proyectos personales",
+    "practice": "Práctica guiada",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend e integraciones",
+      "data": "Datos y servicios",
+      "quality": "Calidad, DevOps y herramientas"
+    },
+    "items": {
+      "frontend": [
+        {
+          "name": "Next.js",
+          "context": "production"
+        },
+        {
+          "name": "React",
+          "context": "production"
+        },
+        {
+          "name": "TypeScript",
+          "context": "production"
+        },
+        {
+          "name": "Tailwind CSS",
+          "context": "production"
+        },
+        {
+          "name": "shadcn/ui / Radix UI",
+          "context": "production"
+        },
+        {
+          "name": "Ant Design",
+          "context": "production"
+        },
+        {
+          "name": "Material UI",
+          "context": "production"
+        },
+        {
+          "name": "Expo / React Native",
+          "context": "personal"
+        }
+      ],
+      "backend": [
+        {
+          "name": "Node.js / Express",
+          "context": "production"
+        },
+        {
+          "name": "NestJS",
+          "context": "production"
+        },
+        {
+          "name": "Python / FastAPI",
+          "context": "production"
+        },
+        {
+          "name": "Frappe / ERPNext",
+          "context": "production"
+        },
+        {
+          "name": "APIs REST / OpenAPI",
+          "context": "production"
+        },
+        {
+          "name": "Socket.io",
+          "context": "production"
+        },
+        {
+          "name": "Better Auth",
+          "context": "production"
+        },
+        {
+          "name": "GraphQL / Apollo",
+          "context": "production"
+        }
+      ],
+      "data": [
+        {
+          "name": "MongoDB / Mongoose",
+          "context": "production"
+        },
+        {
+          "name": "DynamoDB / Dynamoose",
+          "context": "production"
+        },
+        {
+          "name": "AWS Amplify / Cognito / S3",
+          "context": "production"
+        },
+        {
+          "name": "Stripe / PayPal",
+          "context": "production"
+        },
+        {
+          "name": "Mapbox / Google Maps",
+          "context": "production"
+        },
+        {
+          "name": "PostgreSQL",
+          "context": "production"
+        },
+        {
+          "name": "Sentry",
+          "context": "production"
+        },
+        {
+          "name": "Amazon Chime",
+          "context": "production"
+        },
+        {
+          "name": "Crisp",
+          "context": "production"
+        },
+        {
+          "name": "Pusher",
+          "context": "production"
+        },
+        {
+          "name": "Sanity",
+          "context": "practice"
+        }
+      ],
+      "quality": [
+        {
+          "name": "Git / GitHub / Bitbucket",
+          "context": "production"
+        },
+        {
+          "name": "CI/CD",
+          "context": "production"
+        },
+        {
+          "name": "Docker",
+          "context": "production"
+        },
+        {
+          "name": "Vercel",
+          "context": "production"
+        },
+        {
+          "name": "Turborepo / pnpm",
+          "context": "production"
+        },
+        {
+          "name": "Jest / Testing Library",
+          "context": "production"
+        },
+        {
+          "name": "Cypress",
+          "context": "production"
+        },
+        {
+          "name": "Storybook",
+          "context": "production"
+        },
+        {
+          "name": "Biome",
+          "context": "production"
+        },
+        {
+          "name": "Playwright",
+          "context": "production"
+        },
+        {
+          "name": "Clerk / Stream Video",
+          "context": "practice"
+        }
+      ]
+    }
+  },
+  "projects": {
+    "title": "Proyectos",
+    "intro": "Proyectos reales de producción y personales, con el stack que realmente usé en cada caso. Los trabajos confidenciales se describen de forma anónima y sin enlaces privados.",
+    "liveDemo": "Ver sitio",
+    "code": "Código",
+    "details": "Ver detalle",
+    "back": "Volver a proyectos",
+    "all": "Todos",
+    "categories": {
+      "marketplace": "Marketplace",
+      "platform": "Plataforma web",
+      "internal": "Sistema interno",
+      "education": "Educación",
+      "mobile": "Móvil",
+      "infrastructure": "Infraestructura",
+      "commerce": "Comercio",
+      "practice": "Práctica guiada"
+    },
+    "statuses": {
+      "live": "En línea",
+      "inDevelopment": "En desarrollo por otro equipo",
+      "internal": "Uso interno",
+      "practice": "Práctica guiada",
+      "personal": "Personal"
+    },
+    "practiceTitle": "Proyectos de práctica guiada",
+    "practiceIntro": "Implementaciones realizadas siguiendo cursos/tutoriales. No son productos de autoría propia: se muestran, separados, solo como evidencia de aprendizaje de Clerk, Stream Video y Sanity.",
+    "items": {
+      "sibucan": {
+        "title": "Marketplace de servicios y productos",
+        "description": "Plataforma para descubrir, comparar y contratar servicios profesionales, con perfiles de negocio, carrito, pagos y mapas.",
+        "role": "Desarrollo frontend",
+        "highlights": [
+          "Flujo completo de productos y servicios con búsqueda, carrito y checkout.",
+          "Integración de pagos con Stripe y PayPal, mapas y autenticación.",
+          "Interfaz bilingüe ES/EN y experiencia responsive."
+        ]
+      },
+      "cubazone": {
+        "title": "Plataforma comercial y POS",
+        "description": "Monorepo híbrido para comercio: frontend web con Next.js y shadcn/ui, backoffice Frappe/ERPNext y paquetes Python para operación y sincronización.",
+        "role": "Desarrollo frontend",
+        "highlights": [
+          "Arquitectura monorepo con Turborepo, contratos OpenAPI y paquetes compartidos.",
+          "Backoffice sobre Frappe/ERPNext con Docker e imagen personalizada.",
+          "Módulos Python para autenticación de dispositivos, sincronización y reglas comerciales."
+        ]
+      },
+      "tourism-platform": {
+        "title": "Plataforma turística de gestión",
+        "description": "Ecosistema web para gestión turística con marketplace, agencia, backoffice y servicios de plataforma, servido con Docker.",
+        "role": "Desarrollo frontend y apoyo full-stack",
+        "highlights": [
+          "Frontend en Next.js/TypeScript con MUI, formularios y tablas de datos.",
+          "Servicios de plataforma con API y pruebas automatizadas.",
+          "Landing, backoffice y área de marketplace coordinadas como producto."
+        ]
+      },
+      "enjoty": {
+        "title": "Plataforma social gastronómica",
+        "description": "Red social para descubrir restaurantes y platos, publicar reseñas, seguir a otros foodies y ganar beneficios por participar.",
+        "role": "Desarrollo frontend",
+        "highlights": [
+          "Experiencia social con reseñas, rankings, listas y recomendaciones.",
+          "Mapas, carruseles, carga de imágenes y monitoreo con Sentry.",
+          "Interfaz responsive construida con React, Vite y Material UI."
+        ]
+      },
+      "hci-sop": {
+        "title": "Sistema corporativo de procedimientos",
+        "description": "Monorepo interno para consultar procedimientos, catálogos y datos operativos, con frontend web y paquetes Python especializados.",
+        "role": "Desarrollo frontend",
+        "highlights": [
+          "Monorepo TypeScript + Python con paquetes de dominio compartidos.",
+          "UI accesible construida con Radix/shadcn y tablas virtualizadas.",
+          "Integración GraphQL/Apollo y monitoreo con Sentry."
+        ]
+      },
+      "aba-ecosystem": {
+        "title": "Ecosistema de formación online en salud",
+        "description": "Conjunto de productos web para formación de terapeutas: landing comercial, plataforma de estudiantes, área de entrenamiento y herramientas de contenido, con pagos y videollamadas.",
+        "role": "Desarrollo de interfaz de usuario",
+        "highlights": [
+          "Landing y plataforma con Next.js, Ant Design y AWS Amplify.",
+          "Pagos con Stripe, chat en tiempo real y videollamadas.",
+          "Entrenamiento con preguntas, progreso y reportes; editor de contenidos para el equipo."
+        ]
+      },
+      "cenit": {
+        "title": "Cenit IO — plataforma iPaaS de integraciones",
+        "description": "Primer proyecto de mi etapa freelance: plataforma abierta de integración de datos y negocio entre sistemas mediante APIs. La demo pública original ya no opera; se enlaza el repositorio público (fork del upstream `cenit-io/cenit`) donde trabajé.",
+        "role": "Desarrollador Full-stack · 2017–2023",
+        "highlights": [
+          "Diseño e implementación de integraciones entre sistemas mediante APIs sobre la plataforma Cenit.",
+          "Aplicaciones de una sola página para configurar los parámetros de cada integración.",
+          "Addons para Odoo, integraciones de e-commerce y gestión documental, y servicio a clientes de la plataforma."
+        ]
+      },
+      "tecopos": {
+        "title": "TecoPOS — plataforma POS y gestión",
+        "description": "Plataforma de punto de venta y gestión donde trabajé como desarrollador de interfaz. No conservo el código de mi etapa en el proyecto; se enlaza el portal público de la empresa como referencia.",
+        "role": "Desarrollador de interfaz de usuario · 2023",
+        "highlights": [
+          "Nuevas funcionalidades para los módulos de estados financieros y configuración.",
+          "Creación del módulo de generación de reportes PDF.",
+          "Buenas prácticas de desarrollo web aplicadas al trabajo diario del equipo."
+        ]
+      },
+      "pdms": {
+        "title": "Plataforma documental con infraestructura como código",
+        "description": "Sistema interno de documentos compuesto por servicios Python/FastAPI y frontend TypeScript, con despliegue contenerizado.",
+        "role": "Desarrollo e infraestructura",
+        "highlights": [
+          "Servicios Python descompuestos por responsabilidad y broker de eventos.",
+          "Despliegue contenerizado con Docker y servicios descompuestos por responsabilidad.",
+          "Frontend TypeScript para operación documental."
+        ]
+      },
+      "a-tu-medida": {
+        "title": "Tienda a medida · My Little Shop",
+        "description": "Monorepo de comercio personalizado con administración web, API, app móvil y bot de WhatsApp para operar una tienda.",
+        "role": "Desarrollo full-stack",
+        "highlights": [
+          "Admin web y API integradas en un monorepo con Turborepo.",
+          "App móvil con Expo/React Native y notificaciones.",
+          "Automatización de ventas por WhatsApp."
+        ]
+      },
+      "mobile-movie-app": {
+        "title": "App móvil de catálogo de películas",
+        "description": "Aplicación móvil en Expo/React Native para explorar películas con una interfaz responsive y navegación por pestañas.",
+        "role": "Desarrollo móvil",
+        "highlights": [
+          "Navegación con Expo Router y React Navigation.",
+          "UI con NativeWind/Tailwind CSS.",
+          "Componentes nativos, iconos y experiencia móvil."
+        ]
+      },
+      "zoom-clone": {
+        "title": "Zoom Clone — videoconferencias",
+        "description": "Implementación guiada de una app de videollamadas con autenticación, reuniones programadas, grabaciones y sala personal.",
+        "role": "Práctica guiada — no es un producto propio",
+        "highlights": [
+          "Autenticación con Clerk y video en tiempo real con Stream.",
+          "Reuniones instantáneas/programadas, grabaciones y lista de llamadas.",
+          "Actualización del stack y redeploy pendientes de verificación."
+        ]
+      },
+      "yc-directory": {
+        "title": "YC Directory — directorio de startups",
+        "description": "Implementación guiada de un directorio para crear y descubrir pitches de startups, con CMS en tiempo real y autenticación.",
+        "role": "Práctica guiada — no es un producto propio",
+        "highlights": [
+          "Contenido editable con Sanity y búsqueda por slug.",
+          "Autenticación con Clerk y editor Markdown.",
+          "Monitoreo de errores con Sentry."
+        ]
+      },
+      "cedrux": {
+        "title": "Cedrux — ERP cubano (UCI) y su variante para Misión Vivienda",
+        "description": "ERP desarrollado en la Universidad de las Ciencias Informáticas (CEIGE). Una variante, CIDRUX, se desarrolló para la Gran Misión Vivienda Venezuela a través de la empresa mixta Guardián del Alba. No conservo código del producto; la evidencia pública de mi trabajo es mi tesis de diploma sobre la solución WorkFlow del sistema.",
+        "role": "Desarrollador de software · CEIGE/UCI — PDVSA",
+        "highlights": [
+          "Diseño e implementación del Sistema de Gestión de Flujos de Trabajo (SGFT) para el manejo centralizado de cambios de estado de documentos entre subsistemas de Cedrux.",
+          "Trabajo de diploma «Diseño e implementación de la solución de WorkFlow para el sistema CEDRUX» (2010), disponible en el repositorio público de la UCI.",
+          "Parte de mi etapa en PDVSA (2014–2016), cuando la variante CIDRUX se orientó a la Gran Misión Vivienda Venezuela."
+        ]
+      }
+    }
+  },
+  "services": {
+    "title": "Qué puedo hacer",
+    "intro": "Del diseño de la interfaz al despliegue: trabajo donde el producto lo necesita.",
+    "items": [
+      {
+        "title": "Desarrollo frontend",
+        "description": "Interfaces React/Next.js rápidas, responsive y accesibles, listas para escalar con equipos de diseño y backend."
+      },
+      {
+        "title": "Integración de APIs y plataformas",
+        "description": "Conexión entre sistemas mediante REST/OpenAPI, pagos, mapas, autenticación, CMS y servicios en la nube."
+      },
+      {
+        "title": "Apps móviles",
+        "description": "Experiencias móviles con Expo y React Native para catálogos, comercio y servicios."
+      },
+      {
+        "title": "Backend e infraestructura",
+        "description": "Servicios Node.js o Python, contenedores con Docker y despliegue en la nube."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "intro": "Cuéntame qué necesitas construir y conversamos sobre alcance, tiempos y la mejor ruta técnica.",
+    "emailLabel": "Correo",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn",
+    "locationLabel": "Ubicación",
+    "location": "La Habana, Cuba",
+    "sendEmail": "Escribir correo"
+  },
+  "footer": {
+    "note": "Portafolio construido con Next.js, TypeScript, Tailwind CSS, shadcn/ui y Anime.js.",
+    "rights": "Todos los derechos reservados."
+  },
+  "cvDownloads": {
+    "regions": {
+      "europass": {
+        "label": "UE / Europass",
+        "hint": "Foto, nacimiento y nacionalidad · A4"
+      },
+      "usa": {
+        "label": "EE. UU. / Canadá (ATS)",
+        "hint": "Sin foto ni datos personales · Carta"
+      },
+      "uk": {
+        "label": "Reino Unido",
+        "hint": "A4 minimalista, sin foto ni nacimiento"
+      },
+      "global": {
+        "label": "Internacional A4",
+        "hint": "A4 minimalista para cualquier región"
+      }
+    }
+  }
+}

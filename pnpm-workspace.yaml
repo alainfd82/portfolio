@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  sharp: false
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - next-intl@4.17.2
+  - use-intl@4.16.2
