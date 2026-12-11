@@ -34,22 +34,27 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
   const roleLabel = item.role?.trim();
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden bg-card/80 py-0 shadow-none transition-colors hover:border-primary/40">
+    <Card className="project-card group flex h-full flex-col overflow-hidden bg-card/80 py-0 shadow-none">
       <div
         className="relative aspect-[16/8] overflow-hidden"
         style={{
           background: `linear-gradient(135deg, ${project.cover[0]}, ${project.cover[1]})`,
+          viewTransitionName: `project-${project.slug}`,
         }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.22),transparent_42%),linear-gradient(to_top,rgba(0,0,0,0.32),transparent_55%)]" />
+        <div className="project-cover-parallax-layer absolute -inset-y-[7%] inset-x-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.22),transparent_42%),linear-gradient(to_top,rgba(0,0,0,0.32),transparent_55%)]" />
+        <div
+          aria-hidden="true"
+          className="project-cover-shine pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+        />
         <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3">
           <p className="max-w-[75%] text-lg font-semibold leading-tight text-white">{item.title}</p>
           <Link
             href={`/projects/${project.slug}`}
             aria-label={`${t("details")}: ${item.title}`}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="project-card-arrow grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm"
           >
-            <ArrowUpRight aria-hidden="true" className="size-5" />
+            <ArrowUpRight aria-hidden="true" className="project-card-arrow-icon size-5" />
           </Link>
         </div>
         {statusLabel ? (

@@ -3,7 +3,9 @@ import {
   ArrowUpRight,
   Briefcase,
   Code2,
+  Crosshair,
   Database,
+  GraduationCap,
   Mail,
   MapPin,
   Server,
@@ -18,6 +20,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { ProjectCard } from "@/components/projects/project-card";
 import { AnimeReveal } from "@/components/motion/anime-reveal";
 import { HeroAnimation } from "@/components/motion/hero-animation";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -129,7 +132,7 @@ export async function Hero({ locale }: { locale: AppLocale }) {
             </div>
 
             <div data-hero-fade className="relative mx-auto w-full max-w-64 sm:max-w-72 lg:max-w-none">
-              <div className="overflow-hidden rounded-3xl border border-border bg-card">
+              <div className="hero-photo-parallax overflow-hidden rounded-3xl border border-border bg-card">
                 <Image
                   src={site.avatar}
                   alt={site.name}
@@ -176,17 +179,26 @@ export async function About({ locale }: { locale: AppLocale }) {
           <AnimeReveal delay={120}>
             <Card className="bg-card/80 shadow-none">
               <CardContent className="flex flex-col gap-0 px-5 py-2">
-                {facts.map((fact, index) => (
-                  <div key={fact.label}>
-                    {index > 0 ? <Separator className="my-4" /> : null}
-                    <div className="flex flex-col gap-1 py-2">
-                      <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        {fact.label}
-                      </dt>
-                      <dd className="font-medium">{fact.value}</dd>
+                {facts.map((fact, index) => {
+                  const FactIcon =
+                    index === 0 ? MapPin : index === 1 ? Crosshair : index === 2 ? GraduationCap : GithubIcon;
+                  return (
+                    <div key={fact.label}>
+                      {index > 0 ? <Separator className="my-4" /> : null}
+                      <div className="flex items-center gap-3 py-2">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                          <FactIcon aria-hidden="true" className="size-4" />
+                        </span>
+                        <div className="flex min-w-0 flex-col gap-1">
+                          <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                            {fact.label}
+                          </dt>
+                          <dd className="font-medium">{fact.value}</dd>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </CardContent>
             </Card>
           </AnimeReveal>
@@ -213,7 +225,11 @@ export async function Experience({ locale }: { locale: AppLocale }) {
           <SectionHeading title={t("title")} intro={t("intro")} />
         </AnimeReveal>
 
-        <ol className="relative flex flex-col gap-0 border-l border-border pl-6 sm:pl-10">
+        <ol className="timeline-scope relative flex flex-col gap-0 border-l border-border pl-6 sm:pl-10">
+          <span
+            aria-hidden="true"
+            className="timeline-progress-fill absolute inset-y-0 left-[-1px] w-0.5 bg-primary"
+          />
           {items.map((item, index) => (
             <li key={`${item.role}-${item.period}`} className="relative pb-10 last:pb-0">
               <span
@@ -366,16 +382,18 @@ export async function Services({ locale }: { locale: AppLocale }) {
           {items.map((item, index) => {
             const Icon = serviceIcons[index] ?? Code2;
             return (
-              <AnimeReveal key={item.title} delay={index * 70}>
-                <Card className="h-full bg-card/80 shadow-none">
-                  <CardHeader className="gap-4">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary">
-                      <Icon aria-hidden="true" className="size-5" />
-                    </span>
-                    <CardTitle className="text-lg leading-snug">{item.title}</CardTitle>
-                    <CardDescription className="leading-6">{item.description}</CardDescription>
-                  </CardHeader>
-                </Card>
+              <AnimeReveal key={item.title} delay={index * 70} className="h-full">
+                <SpotlightCard>
+                  <Card className="h-full bg-transparent shadow-none ring-0">
+                    <CardHeader className="gap-4">
+                      <span className="relative z-10 grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover/spotlight:bg-primary group-hover/spotlight:text-primary-foreground">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <CardTitle className="text-lg leading-snug">{item.title}</CardTitle>
+                      <CardDescription className="leading-6">{item.description}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                </SpotlightCard>
               </AnimeReveal>
             );
           })}
