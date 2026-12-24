@@ -67,7 +67,6 @@ export const projects: Project[] = [
     category: "platform",
     status: "live",
     stack: ["React", "Vite", "TypeScript", "Material UI", "MobX", "Sentry", "Google Maps", "React Router"],
-    demoUrl: "https://www.enjoty.com/",
     cover: ["#b45309", "#be123c"],
     featured: true,
   },
