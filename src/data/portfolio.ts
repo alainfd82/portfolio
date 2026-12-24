@@ -63,7 +63,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "enjoty",
+    slug: "social-gastronomy",
     category: "platform",
     status: "live",
     stack: ["React", "Vite", "TypeScript", "Material UI", "MobX", "Sentry", "Google Maps", "React Router"],
