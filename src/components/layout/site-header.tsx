@@ -38,6 +38,10 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
     { region: "global" as const, file: `/cv/Alain-Fernandez-CV-Global-${cvSuffix}.pdf` },
   ] as const;
   const pathname = usePathname();
+  // En la home los anclas son locales (#about); desde cualquier otra ruta
+  // (p. ej. detalle de proyecto) deben apuntar a la home del locale activo,
+  // porque allí sí existen las secciones.
+  const sectionHref = (hash: string) => (pathname === "/" ? hash : `/${locale}${hash}`);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const cvMenuRef = useRef<HTMLDivElement>(null);
@@ -106,7 +110,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
           {links.map((link) => (
             <a
               key={link.key}
-              href={link.href}
+              href={sectionHref(link.href)}
               className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               {t(link.key)}
@@ -200,7 +204,7 @@ export function SiteHeader({ locale, otherLocale }: SiteHeaderProps) {
             {links.map((link) => (
               <li key={link.key}>
                 <a
-                  href={link.href}
+                  href={sectionHref(link.href)}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
